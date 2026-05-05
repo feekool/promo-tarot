@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#4a1a5c">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Feekool для Тарологии — Форум для тарологов за 1 минуту | Курсы, витрина, консультации</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f9f7fc 0%, #fafbfc 100%);
+            color: #1a1f2c;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+            font-size: clamp(14px, 1.8vw, 16px);
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 clamp(16px, 4vw, 24px);
+        }
+        
+        /* Header & nav */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: clamp(12px, 3vw, 20px) 0;
+            border-bottom: 1px solid #eaeef2;
+            gap: clamp(12px, 3vw, 16px);
+            top: 0;
+            background: rgba(250, 251, 252, 0.95);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            position: sticky;
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: clamp(10px, 2.5vw, 14px);
+            min-width: 0;
+        }
+        .github-cat-link {
+            display: inline-flex;
+            transition: transform 0.2s ease;
+            flex-shrink: 0;
+        }
+        .github-cat-link:hover { transform: scale(1.05); }
+        .cat-icon {
+            width: clamp(40px, 8vw, 48px);
+            height: clamp(40px, 8vw, 48px);
+            background: linear-gradient(135deg, #4a1a5c, #6b2d7e);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: clamp(20px, 5vw, 28px);
+            box-shadow: 0 2px 8px rgba(74, 26, 92, 0.15);
+        }
+        .brand h1 {
+            font-size: clamp(1.4rem, 4vw, 1.7rem);
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            background: linear-gradient(135deg, #4a1a5c, #6b2d7e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+        .brand p {
+            font-size: clamp(0.75rem, 2.5vw, 0.85rem);
+            color: #5a4a6c;
+        }
+        .btn-group {
+            display: flex;
+            gap: clamp(10px, 2.5vw, 14px);
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            flex: 1;
+            min-width: 0;
+        }
+        
+        /* Buttons - mobile first */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(10px, 2.5vw, 12px) clamp(16px, 4vw, 24px);
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            font-size: clamp(0.9rem, 2.8vw, 1rem);
+            text-align: center;
+            min-height: 44px;
+            min-width: 44px;
+            white-space: nowrap;
+            cursor: pointer;
+            border: none;
+            gap: 6px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #4a1a5c, #6b2d7e);
+            color: white;
+            box-shadow: 0 4px 12px rgba(74, 26, 92, 0.25);
+        }
+        .btn-primary:hover, .btn-primary:active {
+            background: linear-gradient(135deg, #3a144a, #552465);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(74, 26, 92, 0.35);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #cbd5e1;
+            color: #4a1a5c;
+        }
+        .btn-outline:hover, .btn-outline:active {
+            background: #f5f0fa;
+            border-color: #4a1a5c;
+            transform: translateY(-1px);
+        }
+        .btn-large {
+            padding: clamp(12px, 3vw, 14px) clamp(24px, 6vw, 36px);
+            font-size: clamp(0.95rem, 3vw, 1.05rem);
+        }
+        .btn-full-mobile {
+            width: 100%;
+            max-width: 320px;
+        }
+        
+        /* Hero */
+        .hero {
+            padding: clamp(40px, 8vw, 60px) 0 clamp(30px, 6vw, 40px);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(107,45,126,0.08) 0%, transparent 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+        .hero h2 {
+            font-size: clamp(1.8rem, 6vw, 2.6rem);
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(145deg, #4a1a5c, #6b2d7e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: clamp(16px, 4vw, 20px);
+            line-height: 1.2;
+        }
+        .hero .highlight {
+            background: linear-gradient(135deg, #f0e6f7, #e8d9f0);
+            color: #4a1a5c;
+            padding: clamp(4px, 1.5vw, 6px) clamp(12px, 3vw, 16px);
+            border-radius: 60px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: clamp(0.9rem, 2.8vw, 1rem);
+            font-weight: 500;
+            margin-bottom: clamp(16px, 4vw, 24px);
+            flex-wrap: wrap;
+            justify-content: center;
+            border: 1px solid #d4c4e0;
+        }
+        .hero p {
+            font-size: clamp(1rem, 3.5vw, 1.2rem);
+            color: #3a2a4c;
+            max-width: 800px;
+            margin: 0 auto clamp(20px, 5vw, 24px);
+            line-height: 1.4;
+        }
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: clamp(10px, 2.5vw, 14px);
+            justify-content: center;
+            margin-top: clamp(16px, 4vw, 24px);
+        }
+        .badge-speed {
+            background: linear-gradient(135deg, #f0e6f7, #e8d9f0);
+            color: #4a1a5c;
+            border-radius: 30px;
+            padding: clamp(6px, 2vw, 8px) clamp(14px, 3.5vw, 18px);
+            font-weight: 600;
+            font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin: clamp(16px, 4vw, 24px) auto 0;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 100%;
+            border: 1px solid #d4c4e0;
+        }
+        
+        /* Sections */
+        .section {
+            padding: clamp(40px, 8vw, 60px) 0;
+            border-bottom: 1px solid #eef2f6;
+        }
+        .section-title {
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            font-weight: 700;
+            margin-bottom: clamp(24px, 6vw, 40px);
+            text-align: center;
+            letter-spacing: -0.3px;
+            line-height: 1.3;
+            color: #4a1a5c;
+        }
+        
+        /* Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+            gap: clamp(20px, 4vw, 32px);
+        }
+        .card {
+            background: white;
+            border-radius: clamp(20px, 4vw, 28px);
+            padding: clamp(20px, 4vw, 28px) clamp(16px, 3vw, 20px);
+            box-shadow: 0 8px 20px rgba(74, 26, 92, 0.04), 0 2px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: 1px solid #e8d9f0;
+            display: flex;
+            flex-direction: column;
+            gap: clamp(8px, 2vw, 12px);
+            position: relative;
+            overflow: hidden;
+        }
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #4a1a5c, #6b2d7e, #8a4a9e);
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: #d4c4e0;
+            box-shadow: 0 20px 30px -12px rgba(74, 26, 92, 0.12);
+        }
+        .card-icon {
+            font-size: clamp(2rem, 6vw, 2.5rem);
+            line-height: 1;
+        }
+        .card h3 {
+            font-size: clamp(1.2rem, 4vw, 1.5rem);
+            font-weight: 700;
+            line-height: 1.3;
+            color: #4a1a5c;
+        }
+        .card p {
+            color: #3a2a4c;
+            font-size: clamp(0.9rem, 2.8vw, 1rem);
+            line-height: 1.5;
+        }
+        .card .btn {
+            margin-top: auto;
+            align-self: flex-start;
+        }
+        
+        /* Steps */
+        .steps {
+            background: linear-gradient(135deg, #f8f5fc, #f0e6f7);
+            border-radius: clamp(32px, 6vw, 48px);
+            padding: clamp(24px, 5vw, 40px) clamp(20px, 4vw, 36px);
+            margin-top: clamp(16px, 4vw, 20px);
+            border: 1px solid #e0d4e8;
+        }
+        .step-list {
+            display: flex;
+            flex-direction: column;
+            gap: clamp(20px, 4vw, 28px);
+            counter-reset: step-counter;
+        }
+        .step-item {
+            display: flex;
+            gap: clamp(14px, 3vw, 20px);
+            align-items: flex-start;
+            counter-increment: step-counter;
+        }
+        .step-number {
+            background: linear-gradient(135deg, #4a1a5c, #6b2d7e);
+            color: white;
+            width: clamp(40px, 8vw, 44px);
+            height: clamp(40px, 8vw, 44px);
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: clamp(1.1rem, 3.5vw, 1.3rem);
+            flex-shrink: 0;
+            box-shadow: 0 4px 8px rgba(74, 26, 92, 0.15);
+        }
+        .step-text {
+            font-size: clamp(0.9rem, 2.8vw, 1rem);
+            line-height: 1.5;
+        }
+        .step-text strong {
+            font-size: clamp(1rem, 3vw, 1.1rem);
+            display: block;
+            margin-bottom: clamp(4px, 1vw, 6px);
+            font-weight: 700;
+            color: #4a1a5c;
+        }
+        .step-text a {
+            color: #6b2d7e;
+            text-decoration: none;
+            word-break: break-all;
+            font-weight: 500;
+        }
+        .step-text a:hover { text-decoration: underline; }
+        
+        .alt-install {
+            background: linear-gradient(135deg, #f0e6f7, #e8d9f0);
+            border-radius: clamp(16px, 4vw, 24px);
+            padding: clamp(14px, 3vw, 20px);
+            text-align: center;
+            margin-top: clamp(24px, 5vw, 32px);
+            font-size: clamp(0.9rem, 2.8vw, 1rem);
+            border: 1px dashed #d4c4e0;
+            color: #4a1a5c;
+        }
+        .steps-cta {
+            text-align: center;
+            margin-top: clamp(24px, 5vw, 28px);
+        }
+        
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+            gap: clamp(14px, 3vw, 20px);
+            justify-content: center;
+            margin-top: clamp(20px, 4vw, 30px);
+        }
+        .gallery-item {
+            background: linear-gradient(135deg, #f8f5fc, #f0e6f7);
+            border-radius: clamp(20px, 4vw, 28px);
+            padding: clamp(10px, 2.5vw, 12px);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #e0d4e8;
+        }
+        .gallery-img {
+            width: 100%;
+            aspect-ratio: 220/160;
+            background: linear-gradient(135deg, #6b2d7e, #4a1a5c);
+            border-radius: clamp(14px, 3vw, 20px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-shadow: 0 0 6px rgba(0,0,0,0.5);
+            font-weight: bold;
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .gallery-img::after {
+            content: "🔮";
+            position: absolute;
+            font-size: clamp(2rem, 6vw, 3rem);
+            opacity: 0.2;
+        }
+        .gallery-url {
+            margin-top: clamp(8px, 2vw, 12px);
+            display: flex;
+            flex-direction: column;
+            gap: clamp(6px, 1.5vw, 8px);
+        }
+        .gallery-url input {
+            width: 100%;
+            padding: clamp(8px, 2vw, 10px) clamp(12px, 3vw, 14px);
+            border-radius: 40px;
+            border: 1px solid #cbd5e1;
+            font-size: clamp(0.75rem, 2.5vw, 0.85rem);
+            min-height: 40px;
+        }
+        .gallery-url input:focus {
+            outline: none;
+            border-color: #4a1a5c;
+            box-shadow: 0 0 0 3px rgba(74, 26, 92, 0.1);
+        }
+        .gallery-url button {
+            background: linear-gradient(135deg, #4a1a5c, #6b2d7e);
+            border: none;
+            color: white;
+            padding: clamp(8px, 2vw, 10px) clamp(16px, 4vw, 20px);
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+            font-weight: 600;
+            min-height: 40px;
+            transition: all 0.2s;
+        }
+        .gallery-url button:hover { 
+            background: linear-gradient(135deg, #3a144a, #552465);
+            transform: translateY(-1px);
+        }
+        
+        /* CTA Block */
+        .cta-block {
+            text-align: center;
+            background: linear-gradient(115deg, #f0e6f7, #ffffff);
+            border-radius: clamp(32px, 6vw, 48px);
+            padding: clamp(32px, 7vw, 48px) clamp(20px, 4vw, 24px);
+            margin-bottom: clamp(16px, 4vw, 20px);
+            border: 1px solid #e0d4e8;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-block::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(107,45,126,0.06) 0%, transparent 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+        .offer-badge {
+            background: linear-gradient(135deg, #4a1a5c, #6b2d7e);
+            color: white;
+            border-radius: 60px;
+            padding: clamp(8px, 2vw, 10px) clamp(16px, 4vw, 24px);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: clamp(16px, 4vw, 20px);
+            font-weight: 600;
+            font-size: clamp(0.9rem, 2.8vw, 1rem);
+            flex-wrap: wrap;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 4px 12px rgba(74, 26, 92, 0.2);
+        }
+        .cta-block h3 {
+            font-size: clamp(1.4rem, 4.5vw, 1.9rem);
+            margin-bottom: clamp(12px, 3vw, 16px);
+            line-height: 1.3;
+            color: #4a1a5c;
+            position: relative;
+            z-index: 1;
+        }
+        .cta-block p {
+            max-width: 700px;
+            margin: 0 auto clamp(20px, 5vw, 28px);
+            font-size: clamp(0.95rem, 3vw, 1.05rem);
+            line-height: 1.5;
+            color: #3a2a4c;
+            position: relative;
+            z-index: 1;
+        }
+        .cta-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: clamp(10px, 2.5vw, 14px);
+            justify-content: center;
+            margin: clamp(16px, 4vw, 20px) 0;
+            position: relative;
+            z-index: 1;
+        }
+        .cta-note {
+            background: linear-gradient(135deg, #fff5f0, #fff0e6);
+            border-radius: 60px;
+            padding: clamp(12px, 3vw, 16px) clamp(20px, 4vw, 24px);
+            max-width: 560px;
+            margin: clamp(24px, 5vw, 32px) auto 0;
+            font-size: clamp(0.9rem, 2.8vw, 1rem);
+            line-height: 1.4;
+            border: 1px solid #ffd4c4;
+            color: #8a4a2a;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Footer */
+        footer {
+            padding: clamp(32px, 7vw, 40px) 0;
+            text-align: center;
+            color: #5a4a6c;
+            font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+            line-height: 1.6;
+            border-top: 1px solid #e0d4e8;
+        }
+        footer a {
+            color: #6b2d7e;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        footer a:hover { text-decoration: underline; }
+        
+        /* Floating mobile CTA */
+        .mobile-cta {
+            display: none;
+            position: fixed;
+            bottom: clamp(12px, 3vw, 20px);
+            left: clamp(12px, 3vw, 20px);
+            right: clamp(12px, 3vw, 20px);
+            z-index: 999;
+            padding: clamp(8px, 2vw, 12px);
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(74, 26, 92, 0.2);
+            animation: slideUp 0.3s ease;
+            border: 1px solid #e0d4e8;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .mobile-cta .btn {
+            width: 100%;
+            padding: clamp(12px, 3vw, 14px);
+            font-size: clamp(0.95rem, 3vw, 1rem);
+        }
+        
+        /* Quick access bar */
+        .quick-access {
+            display: flex;
+            flex-wrap: wrap;
+            gap: clamp(8px, 2vw, 12px);
+            justify-content: center;
+            margin: clamp(20px, 5vw, 40px) 0;
+            padding: clamp(12px, 3vw, 16px);
+            background: linear-gradient(135deg, #f8f5fc, #f0e6f7);
+            border-radius: clamp(16px, 4vw, 24px);
+            border: 1px solid #e0d4e8;
+        }
+        .quick-access .btn {
+            padding: clamp(8px, 2vw, 10px) clamp(14px, 3vw, 18px);
+            font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+        }
+        
+        /* Responsive breakpoints */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+            .logo-area {
+                justify-content: center;
+            }
+            .btn-group {
+                justify-content: center;
+                flex: none;
+            }
+            .hero-buttons .btn {
+                flex: 1;
+                min-width: 140px;
+            }
+            .step-item {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .step-number {
+                margin-bottom: 8px;
+            }
+            .cta-buttons .btn {
+                flex: 1;
+                min-width: 160px;
+                max-width: 280px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .btn-group {
+                width: 100%;
+            }
+            .btn-group .btn {
+                flex: 1;
+                min-width: 0;
+                font-size: 0.9rem;
+                padding: 10px 16px;
+            }
+            .hero h2 {
+                font-size: 1.7rem;
+            }
+            .section-title {
+                font-size: 1.4rem;
+            }
+            .card {
+                padding: 20px 16px;
+            }
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+            .quick-access {
+                flex-direction: column;
+            }
+            .quick-access .btn {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 360px) {
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+            .brand h1 {
+                font-size: 1.3rem;
+            }
+            .btn-large {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        /* Show mobile CTA on small screens */
+        @media (max-width: 768px) {
+            .mobile-cta {
+                display: block;
+            }
+            .desktop-only {
+                display: none;
+            }
+        }
+        @media (min-width: 769px) {
+            .mobile-only {
+                display: none;
+            }
+        }
+        
+        /* Accessibility */
+        .btn:focus, 
+        input:focus,
+        a:focus {
+            outline: 2px solid #6b2d7e;
+            outline-offset: 2px;
+        }
+        
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+        
+        /* Tarology decorative elements */
+        .tarot-accent {
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #6b2d7e;
+            border-radius: 50%;
+            animation: twinkle 2s ease-in-out infinite;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Header / навигация -->
+    <nav class="navbar" aria-label="Основная навигация">
+        <div class="logo-area">
+            <div class="cat-icon tarot-accent" aria-hidden="true">🔮</div>
+            <div class="brand">
+                <h1>Feekool для Тарологии</h1>
+                <p>форум для тарологов на GitHub Pages</p>
+            </div>
+        </div>
+        <div class="btn-group">
+            <a href="https://feekool.github.io/tarot" target="_blank" class="btn btn-outline" aria-label="Открыть демо для тарологов">🔮 Демо</a>
+            <a href="#contact" class="btn btn-primary">✉️ Связаться</a>
+        </div>
+    </nav>
+
+    <!-- Hero блок -->
+    <section class="hero" aria-labelledby="hero-title">
+        <div class="stars" id="stars"></div>
+        <div class="highlight">✨ Ваш цифровой алтарь для клиентов</div>
+        <h2 id="hero-title">Создайте форум для тарологии<br>за 1 минуту на GitHub</h2>
+        <p>Привлекайте клиентов, проводите курсы, делитесь раскладами — без серверов, хостинга и сложной настройки. Ваш профессиональный уголок в интернете под полным контролем.</p>
+        
+        <div class="hero-buttons">
+            <a href="https://feekool.github.io/tarot" target="_blank" class="btn btn-primary btn-large btn-full-mobile" aria-label="Посмотреть демо-версию форума для тарологов">
+                🔮 Смотреть демо
+            </a>
+            <a href="https://github.com/feekool/feekool.github.io" target="_blank" class="btn btn-outline btn-large btn-full-mobile" aria-label="Перейти к шаблону на GitHub">
+                📦 Шаблон
+            </a>
+        </div>
+        
+        <div class="badge-speed">
+            ⏱️ 1 минута • 🆓 Бесплатно • ♾️ Для курсов и витрины
+        </div>
+    </section>
+
+    <!-- Быстрый доступ к демо -->
+    <div class="quick-access" role="navigation" aria-label="Быстрые ссылки для таролога">
+        <a href="https://feekool.github.io/tarot" target="_blank" class="btn btn-outline">🔗 Демо для тарологов</a>
+        <a href="https://feekool.github.io/tarot-courses" target="_blank" class="btn btn-outline">🎓 Курсы</a>
+        <a href="https://feekool.github.io/tarot-shop" target="_blank" class="btn btn-outline">🛍️ Витрина</a>
+        <a href="#install" class="btn btn-outline">📚 Инструкция</a>
+    </div>
+
+    <!-- Преимущества -->
+    <section class="section" aria-labelledby="features-title">
+        <h2 id="features-title" class="section-title">✨ Почему Feekool идеален для таролога?</h2>
+        <div class="cards-grid">
+            <article class="card">
+                <div class="card-icon" aria-hidden="true">🚀</div>
+                <h3>Мгновенный запуск</h3>
+                <p>Никаких серверов и баз данных. GitHub Pages хостит ваш форум — вы фокусируетесь на практике, а не на технике.</p>
+                <a href="https://feekool.github.io/tarot" target="_blank" class="btn btn-outline">👉 Демо для тарологов</a>
+            </article>
+            <article class="card">
+                <div class="card-icon" aria-hidden="true">🎨</div>
+                <h3>Дизайн под вашу энергетику</h3>
+                <p>Адаптируйте под личный бренд: цвета, шрифты, разделы для раскладов, курсов, отзывов и витрины товаров.</p>
+                <a href="https://feekool.github.io/tarot" target="_blank" class="btn btn-outline">👁️ Примеры оформления</a>
+            </article>
+            <article class="card">
+                <div class="card-icon" aria-hidden="true">🔒</div>
+                <h3>Ваше приватное пространство</h3>
+                <p>Замените Telegram-чаты и Instagram: вы управляете модерацией, доступом к закрытым курсам и общением с клиентами.</p>
+                <a href="https://feekool.github.io/tarot" target="_blank" class="btn btn-outline">🔐 Демо с настройками</a>
+            </article>
+            <article class="card">
+                <div class="card-icon" aria-hidden="true">🔄</div>
+                <h3>Обновления без усилий</h3>
+                <p>Open Source версия получает актуальные улучшения. Добавляйте новые разделы для сезонных раскладов или акций.</p>
+                <a href="https://feekool.github.io/tarot" target="_blank" class="btn btn-outline">🔄 Демо обновлений</a>
+            </article>
+        </div>
+    </section>
+
+    <!-- Установка -->
+    <section class="section" id="install" aria-labelledby="install-title">
+        <h2 id="install-title" class="section-title">📦 Установка за 1 минуту</h2>
+        <div class="steps">
+            <ol class="step-list">
+                <li class="step-item">
+                    <div class="step-number" aria-hidden="true">1</div>
+                    <div class="step-text">
+                        <strong>Зарегистрируйтесь на GitHub</strong>
+                        Создайте бесплатный аккаунт на <a href="https://github.com" target="_blank">github.com</a>
+                    </div>
+                </li>
+                <li class="step-item">
+                    <div class="step-number" aria-hidden="true">2</div>
+                    <div class="step-text">
+                        <strong>Откройте шаблон</strong><br>
+                        <a href="https://github.com/feekool/feekool.github.io" target="_blank">github.com/feekool/feekool.github.io</a>
+                    </div>
+                </li>
+                <li class="step-item">
+                    <div class="step-number" aria-hidden="true">3</div>
+                    <div class="step-text">
+                        <strong>Нажмите "Use this template"</strong> → "Create a new repository". Назовите его, например, "my-tarot-forum"
+                    </div>
+                </li>
+                <li class="step-item">
+                    <div class="step-number" aria-hidden="true">4</div>
+                    <div class="step-text">
+                        <strong>Включите GitHub Pages</strong>: Settings → Pages → ветка main → Save. Через минуту ваш форум для клиентов онлайн!
+                    </div>
+                </li>
+                <li class="step-item">
+                    <div class="step-number" aria-hidden="true">5</div>
+                    <div class="step-text">
+                        <strong>Готово! 🎉</strong> Ваш форум работает. Добавляйте разделы: "Расклады", "Курсы", "Отзывы", "Витрина" — всё под вашим контролем.
+                    </div>
+                </li>
+            </ol>
+            
+            <div class="alt-install">
+                💡 <strong>Для тарологов:</strong> Хотите уникальный дизайн под вашу колоду? <a href="https://github.com/feekool/feekool.github.io/issues" target="_blank">Напишите нам</a> — поможем с кастомизацией!
+            </div>
+            
+            <div class="steps-cta">
+                <a href="https://feekool.github.io/tarot" target="_blank" class="btn btn-primary btn-large btn-full-mobile" style="margin-bottom: 12px;">
+                    🔮 Сначала посмотрите демо для тарологов!
+                </a><br>
+                <a href="https://github.com/feekool/feekool.github.io" target="_blank" class="btn btn-outline btn-large btn-full-mobile">
+                    ⚡ Использовать шаблон
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Адаптация под форматы тарологии -->
+    <section class="section" aria-labelledby="usecases-title">
+        <h2 id="usecases-title" class="section-title">🧩 Один форум — все форматы для таролога</h2>
+        <div class="cards-grid">
+            <div class="card"><div class="card-icon">🎓</div><h3>Онлайн-курсы</h3><p>Закрытые разделы для учеников, домашние задания, обратная связь.</p><a href="https://feekool.github.io/tarot-courses" target="_blank" class="btn btn-outline">👁️ Демо курсов</a></div>
+            <div class="card"><div class="card-icon">🛍️</div><h3>Витрина товаров</h3><p>Колоды, свечи, аксессуары — с описанием и заказами через форум.</p><a href="https://feekool.github.io/tarot-shop" target="_blank" class="btn btn-outline">👁️ Демо витрины</a></div>
+            <div class="card"><div class="card-icon">💬</div><h3>Клиентский чат</h3><p>Обсуждение раскладов, вопросы, поддержка — без мессенджеров.</p><a href="https://feekool.github.io/tarot" target="_blank" class="btn btn-outline">👁️ Демо чата</a></div>
+            <div class="card"><div class="card-icon">⭐</div><h3>Отзывы и кейсы</h3><p>Сбор отзывов, истории клиентов, доказательство эффективности.</p><a href="https://feekool.github.io/tarot" target="_blank" class="btn btn-outline">👁️ Демо отзывов</a></div>
+            <div class="card"><div class="card-icon">📅</div><h3>Запись на консультации</h3><p>Календарь, свободные слоты, автоматические напоминания.</p><a href="https://feekool.github.io/tarot" target="_blank" class="btn btn-outline">👁️ Демо записи</a></div>
+            <div class="card"><div class="card-icon">📚</div><h3>База знаний</h3><p>Значения карт, методики раскладов, статьи для новичков.</p><a href="https://feekool.github.io/tarot" target="_blank" class="btn btn-outline">👁️ Демо базы</a></div>
+            <div class="card"><div class="card-icon">🎁</div><h3>Акции и розыгрыши</h3><p>Сезонные предложения, конкурсы для вовлечения аудитории.</p><a href="https://feekool.github.io/tarot" target="_blank" class="btn btn-outline">👁️ Демо акций</a></div>
+            <div class="card"><div class="card-icon">👥</div><h3>Закрытый клуб</h3><p>Премиум-сообщество для постоянных клиентов с эксклюзивным контентом.</p><a href="https://feekool.github.io/tarot" target="_blank" class="btn btn-outline">👁️ Демо клуба</a></div>
+        </div>
+        <p style="text-align: center; margin-top: clamp(24px, 5vw, 36px); background: linear-gradient(135deg, #f0e6f7, #e8d9f0); padding: clamp(12px, 3vw, 16px); border-radius: 60px; font-size: clamp(0.9rem, 2.8vw, 1rem); border: 1px solid #d4c4e0;">
+            🛠️ Уникальный дизайн под вашу колоду и бренд — <a href="https://github.com/feekool/feekool.github.io/issues" target="_blank">закажите кастомизацию</a>
+        </p>
+    </section>
+
+    <!-- Галерея -->
+    <section class="section" aria-labelledby="gallery-title">
+        <h2 id="gallery-title" class="section-title">🖼️ Примеры для тарологов</h2>
+        <div class="gallery" id="galleryContainer">
+            <div class="gallery-item" data-id="0">
+                <div class="gallery-img" style="background-image: url('https://picsum.photos/id/28/250/160');"></div>
+                <div class="gallery-url">
+                    <input type="text" placeholder="URL изображения расклада" value="https://picsum.photos/id/28/250/160">
+                    <button class="update-img">Обновить</button>
+                </div>
+            </div>
+            <div class="gallery-item" data-id="1">
+                <div class="gallery-img" style="background-image: url('https://picsum.photos/id/65/250/160');"></div>
+                <div class="gallery-url">
+                    <input type="text" placeholder="URL изображения курса" value="https://picsum.photos/id/65/250/160">
+                    <button class="update-img">Обновить</button>
+                </div>
+            </div>
+            <div class="gallery-item" data-id="2">
+                <div class="gallery-img" style="background-image: url('https://picsum.photos/id/92/250/160');"></div>
+                <div class="gallery-url">
+                    <input type="text" placeholder="URL изображения витрины" value="https://picsum.photos/id/92/250/160">
+                    <button class="update-img">Обновить</button>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 24px;">
+            <a href="https://feekool.github.io/tarot" target="_blank" class="btn btn-primary">🎨 Посмотреть больше примеров в демо для тарологов</a>
+        </div>
+    </section>
+
+    <!-- CTA блок -->
+    <section class="cta-block" id="contact" aria-labelledby="cta-title">
+        <div class="offer-badge">🔮 ЛУЧШЕЕ РЕШЕНИЕ ДЛЯ ТАРОЛОГА 🔮</div>
+        <h3 id="cta-title" style="font-size: clamp(1.4rem, 4.5vw, 1.9rem); margin-bottom: 12px;">Замените мессенджеры и соцсети</h3>
+        <p style="max-width: 700px; margin: 0 auto 24px; font-size: clamp(0.95rem, 3vw, 1.05rem);">
+            Telegram, Instagram, WhatsApp — уходят на второй план. Получите собственное профессиональное пространство с полным контролем над клиентами, курсами и продажами.
+        </p>
+        
+        <div class="cta-buttons">
+            <a href="https://feekool.github.io/tarot" target="_blank" class="btn btn-primary btn-large" aria-label="Открыть демо-презентацию для тарологов">
+                📢 Презентация
+            </a>
+            <a href="https://feekool.github.io/tarot" target="_blank" class="btn btn-outline btn-large" aria-label="Открыть демо-версию форума для тарологов">
+                🔮 Демо-форум
+            </a>
+            <a href="https://github.com/feekool/feekool.github.io/issues" target="_blank" class="btn btn-outline btn-large" aria-label="Связаться для консультации по настройке">
+                💬 Консультация
+            </a>
+        </div>
+        
+        <div class="cta-note">
+            ⚡ <strong>Бесплатная помощь в настройке!</strong> Напишите нам — поможем адаптировать форум под вашу практику: курсы, витрину, клиентскую базу.
+        </div>
+    </section>
+
+    <!-- Финальные кнопки -->
+    <div style="display: flex; justify-content: center; gap: clamp(12px, 3vw, 24px); flex-wrap: wrap; margin: clamp(16px, 4vw, 40px) 0;" role="navigation" aria-label="Основные действия для таролога">
+        <a href="https://feekool.github.io/tarot" target="_blank" class="btn btn-primary btn-large" aria-label="Перейти к демо-презентации для тарологов">
+            🎯 Демо для тарологов
+        </a>
+        <a href="https://feekool.github.io/tarot-courses" target="_blank" class="btn btn-outline btn-large" aria-label="Открыть демо курсов">
+            🎓 Демо курсов
+        </a>
+        <a href="https://github.com/feekool/feekool.github.io" target="_blank" class="btn btn-outline btn-large" aria-label="Перейти к коду проекта на GitHub">
+            🐙 GitHub проект
+        </a>
+    </div>
+
+    <footer>
+        <p>© Feekool для Тарологии — форум на GitHub Pages для практикующих тарологов.<br>
+        Базовая open-source версия распространяется свободно.<br>
+        Кастомизация под ваш бренд, колоду и формат работы — <a href="https://feekool.github.io/" target="_blank">свяжитесь с нами</a>.</p>
+        <p style="margin-top: 12px;">🚀 Никакого бэкенда, никаких серверов — только ваша практика и общение с клиентами.</p>
+        <p style="margin-top: 8px;">
+            <a href="https://feekool.github.io/tarot" target="_blank" style="color: #6b2d7e; font-weight: 600;">🔮 Открыть демо-форум для тарологов сейчас</a>
+        </p>
+    </footer>
+</div>
+
+<!-- Плавающая кнопка для мобильных -->
+<div class="mobile-cta" role="navigation" aria-label="Быстрый доступ к демо для тарологов">
+    <a href="https://feekool.github.io/tarot" target="_blank" class="btn btn-primary" aria-label="Открыть демо-версию форума для тарологов">
+        🔮 Открыть демо для тарологов
+    </a>
+</div>
+
+<!-- Скрипт для галереи и звёзд -->
+<script>
+    (function() {
+        // Создаём звёзды для фона
+        const starsContainer = document.getElementById('stars');
+        if (starsContainer) {
+            for (let i = 0; i < 30; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        const galleryContainer = document.getElementById('galleryContainer');
+        if (!galleryContainer) return;
+
+        function updateGalleryImage(item, imgDiv, inputField) {
+            let newUrl = inputField.value.trim();
+            if (!newUrl) {
+                newUrl = "https://via.placeholder.com/250x160?text=Введите+URL+изображения";
+            }
+            // Проверка на валидный URL
+            try {
+                new URL(newUrl);
+                imgDiv.style.backgroundImage = `url('${newUrl.replace(/'/g, "\\'")}')`;
+            } catch(e) {
+                alert('Пожалуйста, введите корректный URL изображения');
+                return;
+            }
+            imgDiv.style.backgroundSize = 'cover';
+            imgDiv.style.backgroundPosition = 'center';
+        }
+
+        const items = galleryContainer.querySelectorAll('.gallery-item');
+        items.forEach(item => {
+            const imgDiv = item.querySelector('.gallery-img');
+            const inputField = item.querySelector('input');
+            const btn = item.querySelector('.update-img');
+            
+            if (btn && imgDiv && inputField) {
+                // Инициализация
+                if (inputField.value) {
+                    imgDiv.style.backgroundImage = `url('${inputField.value}')`;
+                    imgDiv.style.backgroundSize = 'cover';
+                }
+                
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    updateGalleryImage(item, imgDiv, inputField);
+                });
+                
+                inputField.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        updateGalleryImage(item, imgDiv, inputField);
+                    }
+                });
+            }
+        });
+        
+        // Плавное появление мобильного CTA при скролле
+        const mobileCta = document.querySelector('.mobile-cta');
+        if (mobileCta) {
+            let lastScroll = 0;
+            window.addEventListener('scroll', () => {
+                const currentScroll = window.pageYOffset;
+                if (currentScroll > 300 && currentScroll > lastScroll) {
+                    mobileCta.style.transform = 'translateY(0)';
+                    mobileCta.style.opacity = '1';
+                } else if (currentScroll < 100) {
+                    mobileCta.style.transform = 'translateY(100px)';
+                    mobileCta.style.opacity = '0';
+                }
+                lastScroll = currentScroll;
+            }, { passive: true });
+        }
+    })();
+</script>
+
+<!-- Structured data for SEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Feekool для Тарологии",
+  "description": "Создайте профессиональный форум для таролога на GitHub Pages за 1 минуту: курсы, витрина, консультации, клиентская база",
+  "applicationCategory": "ForumApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "RUB"
+  },
+  "url": "https://feekool.github.io/tarot",
+  "keywords": "тарология, таро, курсы таро, форум для таролога, онлайн консультации, витрина таро, расклады"
+}
+</script>
+</body>
+</html>
